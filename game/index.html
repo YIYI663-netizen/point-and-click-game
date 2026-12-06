@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gullrock Light — a point and click adventure</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #060d1d; font-family: Georgia, 'Times New Roman', serif; }
+  #stage { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  #game { flex: 1 1 auto; width: 100%; min-height: 0; display: block; touch-action: none; }
+  #dialogue {
+    flex: 0 0 auto; min-height: 64px; padding: 14px 28px; box-sizing: border-box;
+    background: #0d2138; color: #e8e0c8; font-size: 19px; line-height: 1.45;
+    border-top: 2px solid #8a6d2f;
+  }
+  #inventory {
+    flex: 0 0 auto; min-height: 52px; padding: 8px 28px; box-sizing: border-box;
+    background: #12263f; color: #e8e0c8; display: flex; gap: 10px; align-items: center;
+    border-top: 1px solid #274b73; font-size: 15px;
+  }
+  .inv-item {
+    background: #1b2b45; color: #ffe9a8; border: 1px solid #8a6d2f; border-radius: 6px;
+    padding: 7px 12px; font-size: 15px; font-family: Georgia, serif; cursor: pointer;
+  }
+  .inv-item.selected { background: #8a6d2f; color: #fff; outline: 2px solid #ffe9a8; }
+  .inv-empty { color: rgba(232,224,200,0.6); }
+  #help {
+    flex: 0 0 auto; padding: 5px 28px; background: #0a1526; color: rgba(232,224,200,0.55);
+    font-size: 13px; font-family: sans-serif;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Gullrock Light: relight the lighthouse lamp before dawn"></canvas>
+  <div id="dialogue" role="status" aria-live="polite">Storm night. The great lamp is dead, and the Marigold rounds the point at dawn.</div>
+  <div id="inventory" aria-label="Inventory"></div>
+  <div id="help">Click to walk and use · Arrow keys walk · Space talks or uses · Number keys pick inventory · M toggles sound</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
